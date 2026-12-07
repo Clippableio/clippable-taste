@@ -14,6 +14,8 @@ https://helpers.clippable.io/api/mcp
 
 Add a custom connector, paste the URL above, and sign in to Clippable when asked. Sign-in is OAuth. You never paste a password or key into the chat.
 
+Clippable then shows its own **Authorize** screen with what the assistant can do. **Manage live ad campaigns** is on by default there. Switch it off unless you want the assistant to touch live ads.
+
 ### Cursor, Claude Code, Windsurf, VS Code, any other MCP client
 
 1. Create a connector key at [clippable.io/mcp](https://clippable.io/mcp). It starts with `clip_mcp_`.
@@ -60,7 +62,7 @@ Run `tools/list` against the server for the live list. This table can lag it.
 ## What it will not do
 
 - It does not post for you. Drafts wait for your approval inside Clippable.
-- It does not turn live ads on or change a budget unless your key was created with the ads permission.
+- It does not manage live ads unless you allowed it: the toggle on the Authorize screen, or the ads permission on a key.
 - It stops when your tokens run out and hands you the billing link.
 
 ## Cost

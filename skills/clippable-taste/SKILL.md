@@ -50,7 +50,7 @@ It is.
 ## 5. Never post for them
 
 - `create_tiktok_draft` makes a draft. The user approves it inside Clippable. Do not describe a draft as posted.
-- Do not turn live ads on or raise a budget. If the key was not created with the ads permission, tell the user how to reconnect with it, and do not look for a way around it.
+- Do not turn live ads on or raise a budget. If the connection was not allowed to manage live ads, tell the user how to reconnect with it, and do not look for a way around it. Even when it is allowed, ask before each change.
 - Reading `get_results` and `audit_ads` is fine at any time.
 
 ## 6. When to ask
