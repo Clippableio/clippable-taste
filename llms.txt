@@ -1,0 +1,12 @@
+# Clippable
+
+> Clippable cuts long video into short clips, edits video from a plain-English description, and makes and judges ads. It is available to any AI assistant as a remote MCP server.
+
+- MCP endpoint (Streamable HTTP): https://helpers.clippable.io/api/mcp
+- Sign-in for Claude and ChatGPT: OAuth, using the endpoint above as the connector URL
+- Key for other clients: create at https://clippable.io/mcp, send as `Authorization: Bearer clip_mcp_...`
+- Start every session with `get_brand_guidelines` (free).
+- Reading and judging tools are free. Renders spend the user's tokens. Never start a render the user has not asked for.
+- Nothing posts on its own. TikTok output is a draft the user approves in Clippable.
+- Taste and workflow rules: skills/clippable-taste/SKILL.md
+- Install: README.md

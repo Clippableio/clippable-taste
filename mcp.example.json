@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "clippable": {
+      "url": "https://helpers.clippable.io/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:CLIPPABLE_API_KEY}"
+      }
+    }
+  }
+}
