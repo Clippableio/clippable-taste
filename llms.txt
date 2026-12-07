@@ -1,4 +1,4 @@
-# Clippable
+# Clippable Taste
 
 > Clippable cuts long video into short clips, edits video from a plain-English description, and makes and judges ads. It is available to any AI assistant as a remote MCP server.
 

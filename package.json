@@ -1,10 +1,10 @@
 {
-  "name": "clippable-agent-kit",
+  "name": "clippable-taste",
   "version": "0.1.0",
   "private": true,
   "description": "Install Clippable into your AI assistant, plus the taste rules for using it.",
   "type": "module",
-  "bin": { "clippable-install": "install.mjs" },
+  "bin": { "clippable-taste": "install.mjs" },
   "scripts": { "test": "node --test" },
-  "license": "UNLICENSED"
+  "license": "MIT"
 }

@@ -1,6 +1,8 @@
-# Clippable for your AI
+# Clippable Taste
 
-Give the assistant you already use the ability to clip, edit and make ads, and a set of taste rules so what it makes is worth posting.
+Add taste to any AI that makes content.
+
+Your assistant can already write a script or call a video tool. What it lacks is judgment: which moment of a long video is the clip, whether an ad is good enough to show, when to stop. Clippable Taste connects your assistant to Clippable's clipping, editing and ad tools, and gives it the rules for using them well.
 
 Clippable runs a hosted MCP server. This repo is the install and the instructions. There is nothing to host.
 
@@ -8,15 +10,15 @@ Clippable runs a hosted MCP server. This repo is the install and the instruction
 https://helpers.clippable.io/api/mcp
 ```
 
-## Pick your assistant
+## Install
 
 ### Claude.ai or ChatGPT (no key)
 
 Add a custom connector, paste the URL above, and sign in to Clippable when asked. Sign-in is OAuth. You never paste a password or key into the chat.
 
-Clippable then shows its own **Authorize** screen with what the assistant can do. **Manage live ad campaigns** is on by default there. Switch it off unless you want the assistant to touch live ads.
+Clippable then shows its own **Authorize** screen with what the assistant can do. **Manage live ad campaigns** is off by default. Leave it off unless you want the assistant to touch live ads.
 
-### Cursor, Claude Code, Windsurf, VS Code, any other MCP client
+### Cursor, Claude Code, any other MCP client
 
 1. Create a connector key at [clippable.io/mcp](https://clippable.io/mcp). It starts with `clip_mcp_`.
 2. Put it in your shell, not in a file you commit:
@@ -28,6 +30,8 @@ Clippable then shows its own **Authorize** screen with what the assistant can do
 3. Install:
 
    ```bash
+   git clone https://github.com/Clippableio/clippable-taste
+   cd clippable-taste
    node install.mjs --client cursor        # writes ~/.cursor/mcp.json
    node install.mjs --client claude-code   # runs: claude mcp add
    node install.mjs --client print         # prints the JSON for any other client
@@ -43,6 +47,8 @@ Connecting gives the assistant the tools. The skill tells it how to use them wel
 
 - Claude Code or any client that reads skills: copy `skills/clippable-taste/` into your skills folder.
 - Everything else: paste `skills/clippable-taste/SKILL.md` into your project rules or custom instructions.
+
+What it teaches, in short: read the brand first, clip a few strong moments instead of many, check every finished ad before showing it, change one thing at a time, say what you are about to spend, and never post for the user.
 
 ## What the assistant can do
 
@@ -71,9 +77,18 @@ Reading and judging tools are free. Renders spend Clippable tokens from the same
 
 Calls are limited to 30 per minute per key.
 
+## Known limits
+
+- `clip_long_form` waits until the clips are ready and has no job id. If your client times out, call it again.
+- Local files cannot be sent directly yet. Tools take a URL (a video page, a direct link, or a Drive or Dropbox share link).
+
 ## Files
 
 - `install.mjs`: zero-dependency installer
 - `skills/clippable-taste/SKILL.md`: the workflow and taste rules
 - `llms.txt`: short description for assistants that read it
 - `mcp.example.json`: the config shape, with a placeholder key
+
+## License
+
+MIT for this repo. The Clippable service has its own [terms](https://clippable.io/terms-of-service).
